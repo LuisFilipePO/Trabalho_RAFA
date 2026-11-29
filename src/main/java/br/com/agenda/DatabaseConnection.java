@@ -29,15 +29,27 @@ public final class DatabaseConnection {
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "titulo TEXT NOT NULL CHECK(length(trim(titulo)) > 0),"
                 + "data_hora TEXT NOT NULL, descricao TEXT, local TEXT)";
-        
+
         String usuarios = "CREATE TABLE IF NOT EXISTS usuarios ("
                 + "id INTEGER PRIMARY KEY AUTOINCREMENT,"
                 + "nome TEXT NOT NULL CHECK(length(trim(nome)) > 0),"
                 + "email TEXT NOT NULL COLLATE NOCASE UNIQUE,"
-                + "senha_hash TEXT NOT NULL)";
+                + "senha_hash TEXT NOT NULL,"
+                + "palavra_seguranca TEXT NOT NULL DEFAULT '')";
+
         try (Connection conn = conectar(); Statement stmt = conn.createStatement()) {
             stmt.execute(compromissos);
             stmt.execute(usuarios);
+            garantirColunaPalavraSeguranca(conn);
+        }
+    }
+
+    private static void garantirColunaPalavraSeguranca(Connection conn) {
+        String sql = "ALTER TABLE usuarios ADD COLUMN palavra_seguranca TEXT NOT NULL DEFAULT ''";
+        try (Statement stmt = conn.createStatement()) {
+            stmt.execute(sql);
+        } catch (SQLException ignored) {
+            // Coluna já existe no banco
         }
     }
 
@@ -88,48 +100,53 @@ public final class DatabaseConnection {
         return lista;
     }
 
-    public static void inserirUsuario(String nome, String email, String senhaHash) throws SQLException {
-        String sql = "INSERT INTO usuarios(nome,email,senha_hash) VALUES(?,?,?)";
+    public static void inserirUsuario(String nome, String email, String senhaHash, String palavraSegurancaHash) throws SQLException {
+        String sql = "INSERT INTO usuarios(nome,email,senha_hash,palavra_seguranca) VALUES(?,?,?,?)";
         try (Connection conn = conectar(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nome);
             ps.setString(2, email);
             ps.setString(3, senhaHash);
+            ps.setString(4, palavraSegurancaHash);
             ps.executeUpdate();
         }
     }
 
     public static Usuario buscarUsuarioPorNome(String nome) throws SQLException {
-        String sql = "SELECT id,nome,email,senha_hash FROM usuarios WHERE nome=?";
+        String sql = "SELECT id,nome,email,senha_hash,palavra_seguranca FROM usuarios WHERE nome=?";
         try (Connection conn = conectar(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, nome);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     Usuario usuario = new Usuario();
+                    usuario.setId(rs.getLong("id"));
                     usuario.setNome(rs.getString("nome"));
                     usuario.setEmail(rs.getString("email"));
                     usuario.setSenha(rs.getString("senha_hash"));
+                    usuario.setPalavraSeguranca(rs.getString("palavra_seguranca"));
                     return usuario;
                 }
             }
         }
-        return null; // Usuário não encontrado
+        return null;
     }
 
     public static Usuario buscarUsuarioPorEmail(String email) throws SQLException {
-        String sql = "SELECT id,nome,email,senha_hash FROM usuarios WHERE email=?";
+        String sql = "SELECT id,nome,email,senha_hash,palavra_seguranca FROM usuarios WHERE email=?";
         try (Connection conn = conectar(); PreparedStatement ps = conn.prepareStatement(sql)) {
             ps.setString(1, email);
             try (ResultSet rs = ps.executeQuery()) {
                 if (rs.next()) {
                     Usuario usuario = new Usuario();
+                    usuario.setId(rs.getLong("id"));
                     usuario.setNome(rs.getString("nome"));
                     usuario.setEmail(rs.getString("email"));
                     usuario.setSenha(rs.getString("senha_hash"));
+                    usuario.setPalavraSeguranca(rs.getString("palavra_seguranca"));
                     return usuario;
                 }
             }
         }
-        return null; // Usuário não encontrado
+        return null;
     }
 
     public static void atualizarNomeUsuario(String email, String novoNome) throws SQLException {
@@ -160,18 +177,18 @@ public final class DatabaseConnection {
 
     public static List<Usuario> listarUsuarios() throws SQLException {
         List<Usuario> lista = new ArrayList<>();
-        String sql = "SELECT id,nome,email,senha_hash FROM usuarios ORDER BY nome";
+        String sql = "SELECT id,nome,email,senha_hash,palavra_seguranca FROM usuarios ORDER BY nome";
         try (Connection conn = conectar(); Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
             while (rs.next()) {
                 Usuario usuario = new Usuario();
+                usuario.setId(rs.getLong("id"));
                 usuario.setNome(rs.getString("nome"));
                 usuario.setEmail(rs.getString("email"));
                 usuario.setSenha(rs.getString("senha_hash"));
+                usuario.setPalavraSeguranca(rs.getString("palavra_seguranca"));
                 lista.add(usuario);
             }
         }
         return lista;
     }
-
-
 }

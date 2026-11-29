@@ -1,21 +1,38 @@
 package br.com.agenda;
+
 public class Usuario {
     private long id;
     private String nome;
     private String email;
     private String senha;
+    private String palavraSeguranca;
 
     public Usuario() {
     }
 
     public Usuario(String nome, String email, String senha) {
-        this.id = 0; // O ID será gerado automaticamente pelo banco de dados
+        this.id = 0;
         this.nome = nome;
         this.email = email;
         this.senha = senha;
     }
 
-    // Getters and Setters
+    public Usuario(String nome, String email, String senha, String palavraSeguranca) {
+        this.id = 0;
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.palavraSeguranca = palavraSeguranca;
+    }
+
+    public long getId() {
+        return id;
+    }
+
+    public void setId(long id) {
+        this.id = id;
+    }
+
     public String getNome() {
         return nome;
     }
@@ -40,12 +57,20 @@ public class Usuario {
         this.senha = senha;
     }
 
+    public String getPalavraSeguranca() {
+        return palavraSeguranca;
+    }
+
+    public void setPalavraSeguranca(String palavraSeguranca) {
+        this.palavraSeguranca = palavraSeguranca;
+    }
+
+    @Override
     public String toString() {
         return "Usuario{" +
                 "id=" + id +
                 ", nome='" + nome + '\'' +
                 ", email='" + email + '\'' +
-                ", senha='" + senha + '\'' +
                 '}';
     }
 }
