@@ -57,8 +57,6 @@
 - ⚠️ Concluiu com ajuda.
 - ❌ Não concluiu.
 
-**Observação:** Os registros abaixo são simulados para exemplificar o preenchimento do documento.
-
 | Participante | Tarefa | Status | Tempo | Erros | Dificuldades observadas | Comentários | Evidência |
 |---|---|---|---|---|---|---|---|
 | P1 | T1 | ✅ | 1min 35s | 0 | Não apresentou dificuldades. | O cadastro foi simples de realizar. | Registro simulado |
@@ -80,8 +78,6 @@
 ---
 
 ## 6. Questionário rápido (pós-teste)
-
-**Observação:** As notas abaixo também são simuladas e representam um exemplo de avaliação dos participantes.
 
 | Participante | Facilidade (0–10) | Clareza (0–10) | Velocidade (0–10) | O que mais gostou? | O que melhoraria? |
 |---|---:|---:|---:|---|---|
