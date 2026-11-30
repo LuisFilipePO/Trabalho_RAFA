@@ -107,8 +107,6 @@
 | **Principais dificuldades** | Foram identificadas dificuldades na identificação dos campos obrigatórios, no preenchimento de data e horário, na seleção de compromissos e na localização das opções de edição e exclusão. Também foi observada a necessidade de explicar melhor a opção de compartilhamento da agenda com o assistente Hermes. |
 | **Top 3 melhorias** | 1. Melhorar a identificação visual dos botões e comandos de edição e exclusão de compromissos.<br>2. Adicionar orientações e indicações nos campos de cadastro.<br>3. Explicar melhor a funcionalidade de compartilhamento de compromissos com o Hermes. |
 | **Go/No-Go para entrega** | **Go com ressalvas:** considerando os resultados simulados, as principais funcionalidades foram compreendidas pelos participantes. Entretanto, recomenda-se realizar melhorias na interface antes da entrega definitiva. |
-| **Links de evidência** | A adicionar: capturas de tela, registros de execução, gravações e issues de melhorias. |
-
 ---
 
 ## 9. Considerações finais
